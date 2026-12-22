@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#17251f"><title>LIFE SURVIVOR — ชีวิตคนธรรมดา</title>
+<style>
+:root{--bg:#101914;--panel:#1c2b23;--panel2:#26382d;--ink:#f4f0df;--muted:#b8c4b8;--gold:#e6b66c;--green:#8fc79a;--red:#e17e73}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif;padding:0 0 24px}.wrap{max-width:760px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.brand{font-weight:900;letter-spacing:.5px;font-size:20px}.day{color:var(--gold);font-size:13px}.scene{margin:12px 0;border-radius:18px;min-height:145px;padding:18px;background:linear-gradient(130deg,#344e40,#1d3028 65%,#18231e);border:1px solid #ffffff1c;position:relative;overflow:hidden}.scene:after{content:"";position:absolute;right:-12px;bottom:-40px;width:190px;height:190px;border-radius:50%;background:#d4a66a12}.scene h1{font-size:23px;margin:0 0 6px}.scene p{margin:0;color:#d2ddd1;line-height:1.5;max-width:80%;font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat,.card{background:var(--panel);border:1px solid #ffffff18;border-radius:13px;padding:10px}.stat small{color:var(--muted)}.value{font-size:18px;font-weight:800;margin-top:3px}.meter{height:6px;background:#ffffff18;border-radius:8px;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--green);width:100%}.section{margin-top:16px}.section h2{font-size:16px;margin:0 0 9px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.btn{width:100%;border:1px solid #ffffff22;background:var(--panel2);color:var(--ink);border-radius:12px;padding:12px 10px;text-align:left;font:inherit;cursor:pointer;min-height:66px}.btn strong{display:block;font-size:14px}.btn small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.btn:active{transform:scale(.98)}.btn.gold{border-color:#e6b66c66;background:#51402b}.btn:disabled{opacity:.35}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.money{font-weight:900;color:var(--gold)}.log{background:#131f18;border-radius:12px;padding:10px;min-height:76px;font-size:12px;line-height:1.55;color:#d0dbd0}.log div+div{border-top:1px solid #ffffff12;padding-top:5px;margin-top:5px}.tag{font-size:11px;color:var(--gold)}.footer{font-size:11px;color:#8f9e92;text-align:center;margin:16px 0}.notice{border-left:3px solid var(--gold);padding:8px 10px;background:#332b20;border-radius:7px;font-size:12px;margin-top:10px;line-height:1.5}.overlay{position:fixed;inset:0;background:#080e0bdc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}.modal{max-width:440px;width:100%;background:#203329;border:1px solid #ffffff2b;border-radius:20px;padding:22px}.modal h1{margin:0 0 8px}.modal p{font-size:13px;line-height:1.6;color:#d2ddd1}.modal button{background:var(--gold);color:#1b211b;border:0;border-radius:12px;padding:13px 20px;font-weight:900;width:100%;font-size:15px}.hidden{display:none}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><main class="wrap">
+<div class="top"><div class="brand">🏙️ LIFE SURVIVOR</div><div class="day" id="date">วันจันทร์ · 07:00</div></div>
+<div class="scene"><div class="tag">ชีวิตคนธรรมดา · ประเทศไทย · ปัจจุบัน</div><h1 id="greeting">อีกวันหนึ่งที่ต้องผ่านไป</h1><p id="sceneText">ห้องเช่าเล็ก ๆ คือจุดเริ่มต้นของวันนี้ คุณมีเงินจำกัด และต้องตัดสินใจว่าจะใช้เวลาไปกับอะไร</p></div>
+<div class="stats">
+<div class="stat"><small>💵 เงินสด</small><div class="value money" id="cash">฿500</div></div>
+<div class="stat"><small>🍜 ความหิว</small><div class="value" id="hungerN">20 / 100</div><div class="meter"><i id="hunger"></i></div></div>
+<div class="stat"><small>⚡ พลังงาน</small><div class="value" id="energyN">85 / 100</div><div class="meter"><i id="energy"></i></div></div>
+<div class="stat"><small>🧠 สภาพจิตใจ</small><div class="value" id="moodN">75 / 100</div><div class="meter"><i id="mood"></i></div></div>
+</div>
+<div class="section"><h2>🧾 ค่าใช้จ่ายที่ต้องรับมือ</h2><div class="grid">
+<div class="card"><small>🏠 ค่าเช่าห้อง (ทุก 7 วัน)</small><div class="value" id="rent">฿1,200</div></div>
+<div class="card"><small>📱 ค่าโทรศัพท์ (ทุก 7 วัน)</small><div class="value" id="phone">฿150</div></div>
+<div class="card"><small>🗓️ วันทำงาน</small><div class="value" id="due">เหลือ 7 วัน</div></div>
+</div><div class="notice" id="warning">เงินที่มีอาจไม่พอทุกอย่าง เลือกให้ดีว่าจะทำงาน ใช้จ่าย หรือพัก</div></div>
+<div class="section"><h2>🧰 หางานรับจ้างวันนี้</h2><div class="grid" id="jobs"></div></div>
+<div class="section"><h2>🏪 ใช้ชีวิตในเมือง</h2><div class="grid">
+<button class="btn" id="cheapMeal"><strong>🍚 ข้าวแกงข้างทาง</strong><small>฿45 · ลดความหิว 35</small></button>
+<button class="btn" id="goodMeal"><strong>🍲 อาหารอิ่มท้อง</strong><small>฿85 · ลดความหิว 65</small></button>
+<button class="btn" id="bus"><strong>🚌 เดินทางด้วยรถเมล์</strong><small>฿15 · ใช้เวลา 30 นาที</small></button>
+<button class="btn" id="rest"><strong>🛏️ พักที่ห้อง</strong><small>ใช้เวลา 1 ชั่วโมง · ฟื้นพลัง</small></button>
+<button class="btn" id="phoneAction"><strong>📱 ไถมือถือ / คุยกับคน</strong><small>ใช้เวลา 30 นาที · ผ่อนคลาย</small></button>
+<button class="btn" id="sleep"><strong>🌙 เข้านอน</strong><small>จบวันและเริ่มวันใหม่</small></button>
+</div></div>
+<div class="section"><h2>📓 บันทึกชีวิตวันนี้</h2><div class="log" id="log">เริ่มต้นวันใหม่ ขอให้วันนี้ไม่หนักเกินไป</div></div>
+<div class="footer">เกมจำลองชีวิตเวอร์ชันทดลอง · ความคืบหน้าบันทึกอัตโนมัติในอุปกรณ์นี้</div></main>
+<div class="overlay" id="intro"><div class="modal"><div class="tag">A SMALL LIFE, A REAL STRUGGLE</div><h1>🏙️ LIFE SURVIVOR</h1><p>คุณเป็นคนธรรมดาคนหนึ่งที่เหนื่อยกับสังคม ไม่ได้ฝันอยากรวยล้นฟ้า แค่อยากมีชีวิตต่อไปโดยไม่ถูกค่าใช้จ่ายกลืนกิน<br><br>รับงานที่มีคนจ้าง จัดการเงิน กินให้อิ่ม พักให้พอ และอย่าลืมว่าชีวิตไม่ใช่แค่การทำงาน</p><p><b>เป้าหมาย:</b> ประคองชีวิตไปทีละวัน ไม่มีทางเลือกไหนดีที่สุดเสมอไป</p><button id="begin">เริ่มใช้ชีวิตวันแรก</button></div></div>
+<div class="overlay hidden" id="event"><div class="modal"><div class="tag">เหตุการณ์ประจำวัน</div><h1 id="eventTitle">วันนี้มีเรื่องเกิดขึ้น</h1><p id="eventDesc"></p><button id="eventOk">รับมือกับวันนี้</button></div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const jobs=[
+{name:'ส่งอาหารในละแวกนี้',pay:180,time:2,energy:22,mood:-4,desc:'ขี่รถส่งอาหารหลายออเดอร์ ระยะทางไม่ไกล'},
+{name:'ช่วยยกของขึ้นร้าน',pay:240,time:2,energy:34,mood:-7,desc:'งานใช้แรง เหนื่อยแต่ได้เงินค่อนข้างดี'},
+{name:'ทำความสะอาดห้องพัก',pay:160,time:2,energy:18,mood:-2,desc:'ทำความสะอาดห้องเช่าหลายห้อง'},
+{name:'แจกใบปลิวหน้าสถานี',pay:130,time:2,energy:15,mood:-3,desc:'ยืนทำงานกลางแดด ได้ค่าจ้างไม่มาก'},
+{name:'ช่วยร้านอาหารช่วงเย็น',pay:220,time:3,energy:27,mood:-5,desc:'ล้างจานและช่วยเตรียมของในครัว'}
+];
+const events=[
+['ฝนตกหนัก','ฝนเริ่มตกตั้งแต่บ่าย งานกลางแจ้งวันนี้ลำบากขึ้น',s=>{s.energy-=5;s.mood-=4}],
+['รถติดผิดปกติ','การเดินทางกินเวลามากกว่าที่คิด',s=>{s.energy-=7}],
+['ของกินขึ้นราคา','ร้านประจำปรับราคาอาหารขึ้นเล็กน้อย',s=>{s.nextFood=10}],
+['เพื่อนทักมาชวนคุย','บทสนทนาสั้น ๆ ทำให้รู้สึกไม่โดดเดี่ยว',s=>{s.mood+=9}],
+['มีคนจ้างงานด่วน','งานด่วนให้ค่าตอบแทนเพิ่ม แต่ใช้แรงมาก',s=>{s.bonus=50}],
+['ปวดเมื่อยตามตัว','ร่างกายเริ่มประท้วงจากการทำงานหนัก',s=>{s.energy-=10;s.mood-=5}],
+['วันเงียบ ๆ','ไม่มีเรื่องพิเศษเกิดขึ้น วันนี้อาจได้หายใจบ้าง',s=>{s.mood+=3}]
+];
+let s={day:1,hour:7,minute:0,cash:500,hunger:20,energy:85,mood:75,rentDue:7,phoneDue:7,foodPrice:45,bonus:0,travel:false,logs:[],gameOver:false};
+let saved=false;
+try{let old=JSON.parse(localStorage.getItem('lifeSurvivorSave'));if(old&&old.v===1)s=old.state}catch(e){}
+function log(t){s.logs.unshift(t);s.logs=s.logs.slice(0,5);$('log').innerHTML=s.logs.map(x=>'<div>• '+x+'</div>').join('')}
+function clamp(){s.hunger=Math.max(0,Math.min(100,s.hunger));s.energy=Math.max(0,Math.min(100,s.energy));s.mood=Math.max(0,Math.min(100,s.mood));}
+function save(){try{localStorage.setItem('lifeSurvivorSave',JSON.stringify({v:1,state:s}))}catch(e){}}
+function time(min){s.minute+=min;while(s.minute>=60){s.minute-=60;s.hour++;s.hunger+=1.5;if(s.hour>=24){s.hour=0;s.day++;s.rentDue--;s.phoneDue--;dailyEvent();}}clamp();render();save();}
+function dailyEvent(){let e=events[Math.floor(Math.random()*events.length)];let fx={};e[2](fx);if(fx.nextFood)s.foodPrice=fx.nextFood+45;if(fx.bonus)s.bonus=fx.bonus;log('วันที่ '+s.day+': '+e[0]+' — '+e[1]);$('eventTitle').textContent=e[0];$('eventDesc').textContent=e[1];$('event').classList.remove('hidden');if(e[2]!==undefined){if(fx.energy)s.energy+=fx.energy;if(fx.mood)s.mood+=fx.mood;}}
+function spend(n,what){if(s.cash<n){log('เงินไม่พอสำหรับ'+what);return false}s.cash-=n;return true}
+function work(j){if(s.hour+j.time>22||s.hour<6){log('เวลานี้ไม่เหมาะกับงานนี้ ลองเลือกงานอื่น');return}if(s.energy<j.energy){log('พลังงานไม่พอ ควรพักก่อน');return}s.energy-=j.energy;s.mood+=j.mood;let pay=j.pay+s.bonus;s.bonus=0;s.cash+=pay;log('รับงาน: '+j.name+' ได้เงิน ฿'+pay+' — '+j.desc);time(j.time*60)}
+function eat(cost,fill,name){if(!spend(cost,name))return;s.hunger-=fill;s.mood+=3;log('ซื้อ'+name+' ฿'+cost);time(25)}
+function render(){ $('date').textContent='วันที่ '+s.day+' · '+String(s.hour).padStart(2,'0')+':'+String(s.minute).padStart(2,'0');$('cash').textContent='฿'+Math.floor(s.cash).toLocaleString('th-TH');for(let k of ['hunger','energy','mood']){$(k).style.width=s[k]+'%';$(k+'N').textContent=Math.floor(s[k])+' / 100';$(k).style.background=s[k]<25?'var(--red)':'var(--green)'}$('rent').textContent='฿1,200';$('phone').textContent='฿150';$('due').textContent='เหลือ '+s.rentDue+' วัน';let w=[];if(s.rentDue<=2)w.push('ใกล้ถึงกำหนดค่าเช่าห้อง');if(s.phoneDue<=2)w.push('ใกล้ถึงกำหนดค่าโทรศัพท์');if(s.energy<25)w.push('พลังงานต่ำ ควรพัก');if(s.hunger>75)w.push('หิวมาก ควรหาอะไรกิน');$('warning').textContent=w.join(' · ')||'จัดสมดุลระหว่างรายได้ ค่าใช้จ่าย และเวลาพักให้ดี';$('jobs').innerHTML=jobs.map((j,i)=>`<button class="btn" data-job="${i}"><strong>💼 ${j.name}</strong><small>฿${j.pay+(s.bonus||0)} · ${j.time} ชม. · ใช้พลัง ${j.energy}</small></button>`).join('');document.querySelectorAll('[data-job]').forEach(b=>b.onclick=()=>work(jobs[+b.dataset.job]));}
+$('cheapMeal').onclick=()=>eat(s.foodPrice,35,'ข้าวแกง');$('goodMeal').onclick=()=>eat(85,65,'อาหารอิ่มท้อง');$('bus').onclick=()=>{if(spend(15,'ค่าเดินทาง')){s.energy-=2;log('ขึ้นรถเมล์ไปทำธุระ');time(30)}};$('rest').onclick=()=>{s.energy+=24;s.mood+=4;log('พักผ่อนที่ห้องสักชั่วโมง');time(60)};$('phoneAction').onclick=()=>{s.mood+=9;s.energy-=2;log('ใช้เวลาคุยกับคนรู้จักและพักใจ');time(30)};$('sleep').onclick=()=>{if(s.hour<18){log('ยังไม่จำเป็นต้องเข้านอนเร็วขนาดนี้');return}let h=24-s.hour;if(h===0)h=24;s.energy+=Math.min(75,h*8);s.hunger+=h*1.5;log('นอนพัก '+h+' ชั่วโมง ตื่นมาเริ่มวันใหม่');time(h*60);s.hour=7;s.minute=0;render();save();};
+$('begin').onclick=()=>{$('intro').classList.add('hidden');render()};$('eventOk').onclick=()=>{$('event').classList.add('hidden');render();save()};
+render();if(!localStorage.getItem('lifeSurvivorSave'))$('intro').classList.remove('hidden');else $('intro').classList.add('hidden');
+})();
+</script></body></html>
